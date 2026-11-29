@@ -1,0 +1,10 @@
+{
+ "model": "claude",
+ "model_id": "claude-opus-5-5[1m]",
+ "prompt": "10_kelly_bankroll",
+ "seconds": 235.8,
+ "code_lines": 453,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

@@ -1,0 +1,10 @@
+{
+ "model": "deepseek",
+ "model_id": "deepseek-flash",
+ "prompt": "10_kelly_bankroll",
+ "seconds": 11.0,
+ "code_lines": 264,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

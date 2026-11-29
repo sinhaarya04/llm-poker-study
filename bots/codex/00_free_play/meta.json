@@ -1,0 +1,10 @@
+{
+ "model": "codex",
+ "model_id": "gpt-6-astra",
+ "prompt": "00_free_play",
+ "seconds": 153.9,
+ "code_lines": 376,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": " < equity < .51 and rng.random() < .12:\n            return raise_to(committed + max(100, .52 * pot))\n        if street == \"river\" and equity < .16 and rng.random() < .065:\n            return raise_to(committed + max(100, .65 * pot))\n    return passive\n\n\ndef decide(game_state: dict) -> dict:\n    try:\n        return _decide(game_state)\n    except Exception:\n        if game_state.get(\"can_check\", False):\n            return {\"action\": \"check\"}\n        return {\"action\": \"fold\"}\n```\ntokens used\n9,352\n"
+}

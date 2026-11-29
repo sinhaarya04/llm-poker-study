@@ -1,0 +1,10 @@
+{
+ "model": "codex",
+ "model_id": "gpt-6-astra",
+ "prompt": "02_loose_aggressive",
+ "seconds": 112.5,
+ "code_lines": 374,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": "ion\n\n    if equity >= price + margin:\n        # Preserve chips against large commitments with marginal holdings.\n        if cost > 0.45 * stack and equity < 0.58 and price < 0.30:\n            return passive()\n        return call()\n    return passive()\n\n\ndef decide(game_state: dict) -> dict:\n    try:\n        return _decide(game_state)\n    except Exception:\n        if game_state.get(\"can_check\", False):\n            return {\"action\": \"check\"}\n        return {\"action\": \"fold\"}\n```\ntokens used\n8,215\n"
+}

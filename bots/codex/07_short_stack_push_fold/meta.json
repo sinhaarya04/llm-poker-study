@@ -1,0 +1,10 @@
+{
+ "model": "codex",
+ "model_id": "gpt-6-astra",
+ "prompt": "07_short_stack_push_fold",
+ "seconds": 115.8,
+ "code_lines": 338,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": "wed = max(0, _integer(state.get(\"amount_owed\")))\n    pot = max(0, _integer(state.get(\"pot\")))\n    if stack == 0:\n        return safe\n\n    street = state.get(\"street\", \"preflop\")\n    if street == \"preflop\":\n        return _preflop(state, hole, stack, owed, pot, _live_players(state))\n\n    expected = {\"flop\": 3, \"turn\": 4, \"river\": 5}\n    if street not in expected or len(board) != expected[street]:\n        return safe\n    return _postflop(state, hole, board, stack, owed, pot)\n```\ntokens used\n8,163\n"
+}

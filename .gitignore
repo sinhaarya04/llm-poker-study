@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+.DS_Store
+
+# student submissions from E[X] Showdown are private and never committed
+bots/student/
+
+# LaTeX build files (the compiled PDF is committed)
+paper/*.aux
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz

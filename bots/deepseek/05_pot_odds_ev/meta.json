@@ -1,0 +1,10 @@
+{
+ "model": "deepseek",
+ "model_id": "deepseek-flash",
+ "prompt": "05_pot_odds_ev",
+ "seconds": 8.8,
+ "code_lines": 250,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

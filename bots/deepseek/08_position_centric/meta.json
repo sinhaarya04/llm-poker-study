@@ -1,0 +1,10 @@
+{
+ "model": "deepseek",
+ "model_id": "deepseek-flash",
+ "prompt": "08_position_centric",
+ "seconds": 17.7,
+ "code_lines": 480,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

@@ -1,0 +1,10 @@
+{
+ "model": "claude",
+ "model_id": "claude-opus-5-5[1m]",
+ "prompt": "09_bluff_pressure",
+ "seconds": 142.1,
+ "code_lines": 542,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

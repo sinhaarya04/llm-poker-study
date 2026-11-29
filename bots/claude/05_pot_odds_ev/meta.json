@@ -1,0 +1,10 @@
+{
+ "model": "claude",
+ "model_id": "claude-opus-5-5[1m]",
+ "prompt": "05_pot_odds_ev",
+ "seconds": 159.6,
+ "code_lines": 398,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

@@ -1,0 +1,10 @@
+{
+ "model": "codex",
+ "model_id": "gpt-6-astra",
+ "prompt": "03_gto_balanced",
+ "seconds": 184.3,
+ "code_lines": 457,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": "tive-EV hands.\n    if margin < -0.065:\n        call_probability = 0.0\n    elif margin > 0.075:\n        call_probability = 1.0\n    else:\n        call_probability = 0.65 * equity_defense + 0.35 * rank_defense\n\n    return {\"action\": \"call\" if _RNG.random() < call_probability else \"fold\"}\n\n\ndef decide(game_state: dict) -> dict:\n    try:\n        return _decide(game_state)\n    except Exception:\n        return {\"action\": \"check\" if game_state.get(\"can_check\", False) else \"fold\"}\n```\ntokens used\n10,257\n"
+}

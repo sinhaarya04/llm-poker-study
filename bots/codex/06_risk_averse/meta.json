@@ -1,0 +1,10 @@
+{
+ "model": "codex",
+ "model_id": "gpt-6-astra",
+ "prompt": "06_risk_averse",
+ "seconds": 133.4,
+ "code_lines": 406,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": "):\n        fraction = .30 if street == \"river\" else .25\n        target = own_bet + max(100, int(fraction * pot))\n        action = raise_to(target, premium=False)\n        if action:\n            return action\n    return passive\n\n\ndef decide(game_state: dict) -> dict:\n    try:\n        return _decide(game_state)\n    except Exception:\n        if isinstance(game_state, dict) and game_state.get(\"can_check\"):\n            return {\"action\": \"check\"}\n        return {\"action\": \"fold\"}\n```\ntokens used\n8,997\n"
+}

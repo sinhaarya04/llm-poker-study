@@ -1,0 +1,10 @@
+{
+ "model": "deepseek",
+ "model_id": "deepseek-flash",
+ "prompt": "00_free_play",
+ "seconds": 10.9,
+ "code_lines": 328,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

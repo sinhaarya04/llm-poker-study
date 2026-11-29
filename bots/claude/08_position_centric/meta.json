@@ -1,0 +1,10 @@
+{
+ "model": "claude",
+ "model_id": "claude-opus-5-5[1m]",
+ "prompt": "08_position_centric",
+ "seconds": 335.3,
+ "code_lines": 772,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

@@ -1,0 +1,10 @@
+{
+ "model": "claude",
+ "model_id": "claude-opus-5-5[1m]",
+ "prompt": "03_gto_balanced",
+ "seconds": 302.2,
+ "code_lines": 631,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

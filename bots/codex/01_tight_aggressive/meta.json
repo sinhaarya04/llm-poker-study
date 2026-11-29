@@ -1,0 +1,10 @@
+{
+ "model": "codex",
+ "model_id": "gpt-6-astra",
+ "prompt": "01_tight_aggressive",
+ "seconds": 122.0,
+ "code_lines": 446,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": "    and aggressors and aggressors[-1] == hero\n        and min(hole_ranks) > max(board_ranks)\n        and equity > 0.40 and rng.random() < 0.35\n    ):\n        return raise_to(invested + max(BB, 0.33 * pot))\n    return passive()\n\n\ndef decide(game_state: dict) -> dict:\n    try:\n        return _decide(game_state)\n    except Exception:\n        return (\n            {\"action\": \"check\"}\n            if game_state.get(\"can_check\", False)\n            else {\"action\": \"fold\"}\n        )\n```\ntokens used\n8,859\n"
+}

@@ -1,0 +1,10 @@
+{
+ "model": "codex",
+ "model_id": "gpt-6-astra",
+ "prompt": "05_pot_odds_ev",
+ "seconds": 100.1,
+ "code_lines": 281,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": "remaining_after_call)\n            if smaller < legal_minimum:\n                return passive\n            target = min(target, smaller)\n\n        if target < legal_minimum or target <= current_bet:\n            return passive\n\n        if target == maximum:\n            return {\"action\": \"all_in\"}\n\n        return {\"action\": \"raise\", \"amount\": int(target)}\n\n    except Exception:\n        # Malformed input or an evaluator failure must still yield an action.\n        return fallback\n```\ntokens used\n7,242\n"
+}

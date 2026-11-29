@@ -1,0 +1,10 @@
+{
+ "model": "claude",
+ "model_id": "claude-opus-5-5[1m]",
+ "prompt": "01_tight_aggressive",
+ "seconds": 314.3,
+ "code_lines": 699,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

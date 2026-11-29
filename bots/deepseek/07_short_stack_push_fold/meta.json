@@ -1,0 +1,10 @@
+{
+ "model": "deepseek",
+ "model_id": "deepseek-flash",
+ "prompt": "07_short_stack_push_fold",
+ "seconds": 8.3,
+ "code_lines": 232,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

@@ -1,0 +1,10 @@
+{
+ "model": "codex",
+ "model_id": "gpt-6-astra",
+ "prompt": "08_position_centric",
+ "seconds": 135.4,
+ "code_lines": 424,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": "= 0.18 if button else 0.11\n    if multiway:\n        bluff_rate *= 0.20\n    if street == \"river\":\n        bluff_rate *= 0.35\n    if dry and equity >= 0.20 and stack > pot * 0.6 and _RNG.random() < bluff_rate:\n        return raise_to(max(100, pot * 0.38))\n    return passive()\n\n\ndef decide(game_state: dict) -> dict:\n    try:\n        return _decide(game_state)\n    except Exception:\n        return {\"action\": \"check\"} if game_state.get(\"can_check\", False) else {\"action\": \"fold\"}\n```\ntokens used\n8,961\n"
+}

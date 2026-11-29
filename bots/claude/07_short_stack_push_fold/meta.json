@@ -1,0 +1,10 @@
+{
+ "model": "claude",
+ "model_id": "claude-opus-5-5[1m]",
+ "prompt": "07_short_stack_push_fold",
+ "seconds": 163.6,
+ "code_lines": 471,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

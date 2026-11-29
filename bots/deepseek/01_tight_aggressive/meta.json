@@ -1,0 +1,10 @@
+{
+ "model": "deepseek",
+ "model_id": "deepseek-flash",
+ "prompt": "01_tight_aggressive",
+ "seconds": 17.1,
+ "code_lines": 527,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

@@ -1,0 +1,10 @@
+{
+ "model": "deepseek",
+ "model_id": "deepseek-flash",
+ "prompt": "06_risk_averse",
+ "seconds": 10.8,
+ "code_lines": 290,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

@@ -1,0 +1,10 @@
+{
+ "model": "deepseek",
+ "model_id": "deepseek-flash",
+ "prompt": "09_bluff_pressure",
+ "seconds": 15.5,
+ "code_lines": 411,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

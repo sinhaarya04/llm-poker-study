@@ -1,0 +1,10 @@
+{
+ "model": "codex",
+ "model_id": "gpt-6-astra",
+ "prompt": "09_bluff_pressure",
+ "seconds": 102.2,
+ "code_lines": 352,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": "se and room and pressure <= 0.65:\n        if not river and draw >= 0.35:\n            frequency = (0.22 + 0.42 * draw + 0.12 * scare) * multiway\n            if rng.random() < frequency:\n                return bet(0.72)\n        elif river and made <= 1 and blockers >= 0.15:\n            if rng.random() < 0.12 * multiway:\n                return bet(0.90)\n\n    margin = 0.06 if opponents == 1 else 0.09\n    if adjusted >= price + margin:\n        return call()\n    return passive()\n```\ntokens used\n7,932\n"
+}

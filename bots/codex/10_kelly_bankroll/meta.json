@@ -1,0 +1,10 @@
+{
+ "model": "codex",
+ "model_id": "gpt-6-astra",
+ "prompt": "10_kelly_bankroll",
+ "seconds": 78.6,
+ "code_lines": 271,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": " maximum_total:\n        return {\"action\": \"all_in\"} if enormous_edge else passive\n\n    return {\"action\": \"raise\", \"amount\": int(target)}\n\n\ndef decide(game_state: dict) -> dict:\n    \"\"\"Return exactly one engine action, with a safe malformed-state fallback.\"\"\"\n    try:\n        return _decide(game_state)\n    except Exception:\n        if isinstance(game_state, dict) and game_state.get(\"can_check\", False):\n            return {\"action\": \"check\"}\n        return {\"action\": \"fold\"}\n```\ntokens used\n6,847\n"
+}

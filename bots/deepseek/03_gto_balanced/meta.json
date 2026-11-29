@@ -1,0 +1,10 @@
+{
+ "model": "deepseek",
+ "model_id": "deepseek-flash",
+ "prompt": "03_gto_balanced",
+ "seconds": 11.0,
+ "code_lines": 322,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}

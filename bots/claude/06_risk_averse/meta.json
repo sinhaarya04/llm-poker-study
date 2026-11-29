@@ -1,0 +1,10 @@
+{
+ "model": "claude",
+ "model_id": "claude-opus-5-5[1m]",
+ "prompt": "06_risk_averse",
+ "seconds": 197.8,
+ "code_lines": 553,
+ "valid": true,
+ "errors": [],
+ "cli_log_tail": ""
+}
