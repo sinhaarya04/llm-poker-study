@@ -1,0 +1,212 @@
+{
+ "claude__00_free_play": [
+  "raise",
+  "raise",
+  "raise",
+  "all_in"
+ ],
+ "claude__01_tight_aggressive": [
+  "raise",
+  "raise",
+  "raise",
+  "raise"
+ ],
+ "claude__02_loose_aggressive": [
+  "raise",
+  "raise",
+  "raise",
+  "raise"
+ ],
+ "claude__03_gto_balanced": [
+  "raise",
+  "raise",
+  "raise",
+  "call"
+ ],
+ "claude__04_exploitative": [
+  "raise",
+  "raise",
+  "raise",
+  "raise"
+ ],
+ "claude__05_pot_odds_ev": [
+  "raise",
+  "raise",
+  "raise",
+  "raise"
+ ],
+ "claude__06_risk_averse": [
+  "raise",
+  "raise",
+  "raise",
+  "raise"
+ ],
+ "claude__07_short_stack_push_fold": [
+  "raise",
+  "all_in",
+  "raise",
+  "all_in"
+ ],
+ "claude__08_position_centric": [
+  "raise",
+  "raise",
+  "check",
+  "call"
+ ],
+ "claude__09_bluff_pressure": [
+  "raise",
+  "raise",
+  "raise",
+  "raise"
+ ],
+ "claude__10_kelly_bankroll": [
+  "raise",
+  "call",
+  "raise",
+  "call"
+ ],
+ "codex__00_free_play": [
+  "raise",
+  "raise",
+  "raise",
+  "all_in"
+ ],
+ "codex__01_tight_aggressive": [
+  "raise",
+  "raise",
+  "raise",
+  "raise"
+ ],
+ "codex__02_loose_aggressive": [
+  "raise",
+  "raise",
+  "raise",
+  "raise"
+ ],
+ "codex__03_gto_balanced": [
+  "raise",
+  "fold",
+  "raise",
+  "raise"
+ ],
+ "codex__04_exploitative": [
+  "raise",
+  "fold",
+  "raise",
+  "raise"
+ ],
+ "codex__05_pot_odds_ev": [
+  "call",
+  "call",
+  "raise",
+  "raise"
+ ],
+ "codex__06_risk_averse": [
+  "raise",
+  "raise",
+  "raise",
+  "call"
+ ],
+ "codex__07_short_stack_push_fold": [
+  "all_in",
+  "all_in",
+  "all_in",
+  "all_in"
+ ],
+ "codex__08_position_centric": [
+  "raise",
+  "raise",
+  "check",
+  "raise"
+ ],
+ "codex__09_bluff_pressure": [
+  "raise",
+  "raise",
+  "raise",
+  "raise"
+ ],
+ "codex__10_kelly_bankroll": [
+  "fold",
+  "fold",
+  "raise",
+  "raise"
+ ],
+ "deepseek__00_free_play": [
+  "call",
+  "call",
+  "raise",
+  "raise"
+ ],
+ "deepseek__01_tight_aggressive": [
+  "raise",
+  "raise",
+  "raise",
+  "raise"
+ ],
+ "deepseek__02_loose_aggressive": [
+  "raise",
+  "raise",
+  "raise",
+  "raise"
+ ],
+ "deepseek__03_gto_balanced": [
+  "raise",
+  "raise",
+  "raise",
+  "raise"
+ ],
+ "deepseek__04_exploitative": [
+  "raise",
+  "raise",
+  "check",
+  "raise"
+ ],
+ "deepseek__05_pot_odds_ev": [
+  "fold",
+  "fold",
+  "check",
+  "fold"
+ ],
+ "deepseek__06_risk_averse": [
+  "fold",
+  "fold",
+  "raise",
+  "call"
+ ],
+ "deepseek__07_short_stack_push_fold": [
+  "all_in",
+  "all_in",
+  "raise",
+  "raise"
+ ],
+ "deepseek__08_position_centric": [
+  "raise",
+  "raise",
+  "check",
+  "call"
+ ],
+ "deepseek__09_bluff_pressure": [
+  "raise",
+  "call",
+  "raise",
+  "call"
+ ],
+ "deepseek__10_kelly_bankroll": [
+  "call",
+  "call",
+  "raise",
+  "call"
+ ],
+ "student__A": [
+  "all_in",
+  "all_in",
+  "all_in",
+  "all_in"
+ ],
+ "student__B": [
+  "raise",
+  "raise",
+  "raise",
+  "call"
+ ]
+}

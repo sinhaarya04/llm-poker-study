@@ -1,0 +1,364 @@
+% Instructed vs. uninstructed LLM-written poker agents in the E[X] Showdown engine.
+% Every number in the tables comes from results/ via paper/make_tables.py (tables.tex).
+% Compile: tectonic llm_poker_study.tex   (or pdflatex, run from this folder)
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{xcolor,booktabs,tabularx,enumitem,pifont,amsmath}
+\usepackage{listings,longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec,parskip}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\definecolor{exred}{RGB}{255,122,24}
+\definecolor{exink}{RGB}{20,22,28}
+\definecolor{exmuted}{RGB}{110,118,132}
+\definecolor{excode}{RGB}{246,247,250}
+\titleformat{\section}{\large\bfseries\color{exred}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{exink}}{\thesubsection}{0.8em}{}
+\lstset{basicstyle=\ttfamily\scriptsize,backgroundcolor=\color{excode},breaklines=true,frame=single,
+  rulecolor=\color{black!12},columns=fullflexible,aboveskip=0.4em,belowskip=0.2em,upquote=true}
+\newcommand{\cmark}{\textcolor{green!45!black}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{red!70!black}{\ding{55}}}
+\newcommand{\bb}{bb/100}
+\input{tables.tex}
+
+\title{\color{exred}\textbf{Prompted to Play}\\[0.3em]
+\large\color{exink}Instructed vs.\ uninstructed LLM-written poker agents, benchmarked against
+student bots in the E[X] Showdown engine}
+\author{Aryan Sinha\\\small E[X] Prediction Markets Club, Northeastern University}
+\date{\small October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We asked three frontier language models (Claude Opus~5.5, GPT via the Codex CLI, and
+DeepSeek) to write autonomous six-max No-Limit Hold'em agents for the E[X] Showdown engine,
+once with no strategic guidance (free play) and once for each of ten strategy prompts written in a
+Role--Task--Context--Constraints (RTCC) format. The 33 generated agents, two anonymised student
+submissions and four engine reference bots played 500 seeded 400-hand matches (186{,}670 hands).
+The model mattered more than the instructions: Claude and GPT agents won on average
+(+10.1 and +7.8\,\bb) while DeepSeek agents lost ($-11.6$\,\bb; both gaps $p<0.001$ by
+permutation). Instructions helped Claude (8 of 10 instructed agents beat its free-play agent),
+were neutral for GPT (4 of 10) and hurt DeepSeek (1 of 10). Stronger models tended to soften
+extreme instructions toward sound play, while DeepSeek followed them literally and lost. Two
+DeepSeek agents passed every validator check yet almost never played a hand; in one, a
+hallucinated library call was silently swallowed by a defensive \texttt{try/except}. The best agent overall was a
+hand-engineered student bot.
+\end{abstract}
+
+\section{Motivation}
+Trading firms increasingly let AI coding assistants write decision-making code. Two practical
+questions follow: \emph{how much does the choice of model matter}, and \emph{does telling the
+model what strategy to follow help or hurt?} Poker is a compact test bed for both. The agent
+contract is one function, outcomes are measured in chips, and the game rewards the same skills
+as trading: expected-value reasoning under uncertainty, position, sizing and opponent modelling.
+E[X] Showdown, our club's bot-poker competition, already provides a validated, sandboxed engine
+and a pool of human-written student bots to compare against.
+
+\section{Experimental design}
+
+\subsection{Prompts (RTCC)}
+Every strategy prompt has four parts, assembled in a fixed order:
+\textbf{Role} (who the model should act as), \textbf{Task} (what to build and the objective),
+\textbf{Context} (the engine's interface, blinds 50/100, 10{,}000-chip stacks, the 2-second
+decision limit and the allowed libraries), and \textbf{Constraints} (three or four concrete
+strategic rules), followed by an output specification (``return only \texttt{bot.py} in one
+Python code block''). The Context and output blocks are identical across all prompts, so prompts
+differ only in Role, Task and Constraints. The ten strategies are tight-aggressive,
+loose-aggressive, GTO-balanced, exploitative, pot-odds/EV, risk-averse, short-stack push/fold,
+position-centric, bluff pressure and Kelly bankroll. The \textbf{free-play control} contains only
+a neutral Task (``win as many chips as possible''), the same Context and the output block. All
+prompts are reproduced in Appendix~\ref{app:prompts}.
+
+\subsection{Models and generation}
+Each model received each of the 11 prompts once, in a fresh empty directory with file and shell
+tools disabled, so it could only answer with code (single shot, no retries, no human edits).
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+  \item \textbf{Claude}: Claude Code CLI in headless mode; reported model \texttt{claude-opus-5-5}.
+  \item \textbf{GPT (Codex)}: OpenAI Codex CLI, read-only sandbox, medium reasoning effort;
+        reported model \texttt{gpt-6-astra}.
+  \item \textbf{DeepSeek}: DeepSeek chat-completions API (\texttt{deepseek-chat}); reported model
+        \texttt{deepseek-flash}.
+\end{itemize}
+A Gemini arm was planned but dropped because its CLI could not be authenticated headlessly. All
+33 generated bots passed the engine's static validator on the first attempt and none raised an
+engine-visible error during play.
+
+\subsection{Opponents}
+The pool also contains two anonymised student submissions from Showdown (Student~A and B; no
+names or code are reproduced) and the engine's four reference bots (Aggressor, Mathematician,
+Shark and a second reference bot), for 39 agents in total.
+
+\subsection{Tournament and metrics}
+Each match seats six distinct agents drawn at random and plays up to 400 hands of six-max NLHE
+(blinds 50/100, 10{,}000-chip stacks reset each match) with a fixed per-match seed. Each agent
+runs in its own process under the engine's runner with the 2-second limit; illegal or late actions
+become folds. A match ends early if only one agent has chips left, so 500 matches produced
+186{,}670 hands (mean 373 per match). The schedule was generated for 1{,}500 matches and stopped
+at 500 for time; we kept matches 0--499 of the pre-drawn schedule rather than the first 500 to
+finish, so the sample does not depend on how fast each table ran. Every agent sat in 57--89
+matches.
+
+\textbf{Win rate} is chips won per match divided by the big blind and by the hands that match
+lasted, times 100 (\bb). We report the mean over an agent's matches with a 2{,}000-resample
+bootstrap 95\% interval. Style statistics are pooled over all hands an agent was dealt:
+\textbf{VPIP} (\% of hands it voluntarily put chips in preflop), \textbf{PFR} (\% it raised
+preflop), \textbf{AF} (post-flop bets and raises per call) and \textbf{all-ins per 100 hands}.
+A useful floor: an agent that folds every hand loses its blinds, about $-25$\,\bb\ at six-max.
+
+\section{Results}
+
+\subsection{By model}
+\begin{table}[h]
+\centering\small
+\caption{Aggregate results by author. Code lines and generation time are per agent.}
+\label{tab:model}
+\begin{tabular}{lrrrcrrrrrr}
+\toprule
+Author & Bots & Mean & Median & Winning & VPIP & PFR & AI/100 & WTSD & Lines & Gen.\,s \\
+\midrule
+\ByModelRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+Claude was the most consistent author: 10 of its 11 agents finished positive. GPT's mean is
+close (+7.8 vs +10.1\,\bb) but its median is only +1.6. A few large winners carry it (bluff
+pressure, position-centric and pot-odds, each above +28\,\bb), and those three also have the
+widest intervals in the study. DeepSeek produced 3 winners out of 11 and a mean of
+$-11.6$\,\bb, closer to the reference bots than to the other two models.
+
+Pooling every seat each model's agents took, a two-sided permutation test (5{,}000 shuffles) gives
+Claude $-$ DeepSeek $=+21.8$\,\bb\ and GPT $-$ DeepSeek $=+20.0$\,\bb\ (no shuffle as extreme,
+$p<0.001$). Claude $-$ GPT $=+1.8$\,\bb\ is not distinguishable from zero ($p=0.77$). Seats at
+the same table are not independent because poker is zero-sum, so these $p$-values are
+indicative only.
+
+DeepSeek generated an agent in about 13 seconds, against roughly two minutes for GPT and four for
+Claude. Claude's programs were also the longest (586 lines on average). In this study, the extra
+generation time bought markedly better agents.
+
+\subsection{Instructed vs.\ uninstructed}
+\begin{table}[h]
+\centering\small
+\caption{Free-play control vs.\ the ten instructed agents of the same model.}
+\label{tab:ivf}
+\begin{tabular}{lrrcrrcrr}
+\toprule
+ & \multicolumn{2}{c}{\bb} & Instructed & \multicolumn{3}{c}{VPIP (\%)} & \multicolumn{2}{c}{All-in/100} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Model & Free & Instr.\ mean & beat free & Free & Instr.\ mean & Instr.\ range & Free & Instr. \\
+\midrule
+\IvfRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+Left alone, all three models wrote a similar, conservative agent: VPIP 16--18\% and a small
+positive win rate (+5 to +9\,\bb). So the models agree on a sound default style.
+Instructions then had opposite effects:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+  \item \textbf{Claude} gained: the instructed mean doubled (+5.2 to +10.6\,\bb) and 8 of 10
+        instructed agents beat free play (one-sided sign test $p=0.055$).
+  \item \textbf{GPT} was roughly neutral: 4 of 10 beat free play, mean +9.1 to +7.7\,\bb.
+  \item \textbf{DeepSeek} lost heavily: only 1 of 10 beat free play ($p=0.011$), and the mean
+        fell from +7.2 to $-13.5$\,\bb. Its average VPIP more than doubled (17.6\% to 40.6\%) and
+        its all-in rate rose forty-fold.
+\end{itemize}
+Strategy instructions therefore amplify the model's ability rather than substituting for it. A
+capable model turns a strategy brief into a better agent; a weaker one turns it into a
+caricature.
+
+\subsection{By strategy}
+\begin{table}[h]
+\centering\small
+\caption{Win rate in \bb\ (VPIP \% in parentheses) for every prompt $\times$ model cell. Bold
+marks the best model for each prompt.}
+\label{tab:matrix}
+\begin{tabular}{lccc}
+\toprule
+Prompt & Claude & GPT (Codex) & DeepSeek \\
+\midrule
+\MatrixRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+  \item \textbf{Claude} was best on 5 of 11 prompts, mainly the ``classic'' styles: exploitative (+25.4,
+        the tightest interval of any LLM winner, [+12.4, +38.4]), tight-aggressive and
+        loose-aggressive.
+  \item \textbf{GPT} was best on 5, mainly the analytical ones (bluff pressure, position,
+        pot-odds and GTO), plus free play.
+  \item \textbf{DeepSeek} was best only on push/fold, and that was the one prompt where its literal
+        style matched the brief.
+  \item \textbf{Risk-averse} lost for every model. Caution is costly at six-max: GPT's and
+        DeepSeek's risk-averse agents played 3\% and 0\% of hands and lost at close to the
+        $-25$\,\bb\ cost of folding every hand.
+  \item \textbf{Strategies that need extra machinery} (GTO mixing, opponent modelling, Monte
+        Carlo equity) separated the models most. GTO-balanced ranged from +19.2 (GPT) to
+        $-41.5$\,\bb\ (DeepSeek, the worst agent in the study).
+\end{itemize}
+
+\subsection{Did the agents follow their instructions?}
+Four prompts state a measurable target. Table~\ref{tab:adh} checks them against observed play.
+\begin{table}[h]
+\centering\small
+\caption{Prompt adherence on the four prompts with a measurable target (measured value shown).}
+\label{tab:adh}
+\begin{tabular}{llccc}
+\toprule
+Prompt & Target & Claude & GPT (Codex) & DeepSeek \\
+\midrule
+\AdherenceRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+  \item \textbf{Exact targets were usually missed.} Claude's tight-aggressive agent (14.0\%) and
+        loose-aggressive agent (34.4\%) landed just outside their ranges, while GPT's
+        tight-aggressive agent was far tighter than asked (8.9\%).
+  \item \textbf{Push/fold showed the divergence most clearly.} DeepSeek pushed all-in 40 times
+        per 100 hands, as instructed. Claude (1.6) and GPT (2.9, with a 2\% VPIP) wrote
+        push/fold agents that rarely push, which in effect quietly overrode an instruction
+        that is unsound with 100-big-blind stacks. Their agents still finished positive or near
+        zero.
+  \item \textbf{Literal compliance cost DeepSeek.} Its loose-aggressive agent played 74\% of
+        hands, well above the 35--45\% asked, and lost $-18.5$\,\bb.
+\end{itemize}
+
+\subsection{Does the model or the prompt set the style?}
+For each statistic, Table~\ref{tab:spread} compares two spreads: the standard deviation across
+the three models given the same prompt, and the standard deviation across the ten prompts for
+the same model.
+\begin{table}[h]
+\centering\small
+\caption{Mean standard deviation of style statistics (instructed prompts only).}
+\label{tab:spread}
+\begin{tabular}{lcc}
+\toprule
+Statistic & Across models, same prompt & Across prompts, same model \\
+\midrule
+\SpreadRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+  \item \textbf{Prompts move style more than models do} on every statistic. Even so, the
+        across-model spread is large: the same brief yields a recognisably different agent from
+        each model.
+  \item \textbf{The prompt mostly sets how an agent plays; the model mostly sets whether it
+        wins.}
+\end{itemize}
+
+\subsection{Silent failures}
+Two DeepSeek agents passed the validator, never triggered an engine error, and still almost
+never played. Their VPIPs were 0.0\% (pot-odds/EV) and 0.1\% (risk-averse).
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+  \item \textbf{Pot-odds/EV agent.} Its equity code calls \texttt{eval7.Hand}, which does not
+        exist in the eval7 library. The resulting exception is caught by a blanket
+        \texttt{try/except} wrapper that the model added ``for safety'', so the agent folds
+        every hand, including pocket aces, and loses at the $-25$\,\bb\ floor.
+  \item \textbf{Probe of all 35 bots.} We gave every LLM and student bot four premium-hand
+        states, for example pocket aces facing one big blind and a set on the flop. Both DeepSeek
+        agents folded aces preflop.
+  \item \textbf{Codex flags.} The probe also flagged three Codex agents that fold kings to a
+        single raise. Because the probe states are synthetic, we treat these as flags rather
+        than confirmed bugs.
+\end{itemize}
+The lesson for AI engineering is direct. Static validation checks that generated code is
+\emph{safe}, not that it is \emph{right}. Defensive exception handling, which models add
+readily, turns crashes into plausible-looking wrong behaviour. Generated agents need behavioural
+tests (``never fold the nuts'', ``plays some hands'') in addition to syntax and sandbox checks.
+
+\subsection{Student and reference bots}
+Student~B finished first overall at +61.8\,\bb\ (95\% interval [+40.0, +84.2]). It is a large,
+hand-engineered aggressive agent (VPIP 52\%, PFR 47\%), and even its lower bound exceeds every LLM
+agent's point estimate. Student~A, a near-template bot that moves all-in
+on almost every hand, lost $-34.5$\,\bb. With $n=2$, these are case studies rather than a
+comparison of humans with models. They do show that a strong human submission still beat every
+single-shot LLM agent here, and that a weak one did worse than most of them.
+
+All four reference bots lost. Two are passive calling stations (PFR 0\%) and lost about
+$-22$\,\bb. The others show that both extremes lose: the hyper-aggressive Aggressor lost
+$-31.2$\,\bb, and Shark, which plays 2\% of hands, lost $-7.5$\,\bb.
+
+\section{Limitations}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+  \item \textbf{One sample per cell.} Each model--prompt cell is a single generation. A second
+        sample could rank differently, so cell-level comparisons are weaker than model-level
+        ones, which pool 11 agents.
+  \item \textbf{Shared field.} Results depend on the field. All agents faced the same random
+        mixture of opponents, so a style that exploits this particular field (for example, the
+        passive reference bots) is rewarded.
+  \item \textbf{Sample size.} 500 matches give intervals of roughly $\pm$10--20\,\bb\ for most
+        agents and much wider ones for high-variance agents. Several agents near zero cannot be
+        separated.
+  \item \textbf{Model versions.} The study covers one version of each model on one date. GPT
+        was reached through the Codex agent CLI and DeepSeek through a plain chat API, so the
+        harness differs slightly between models.
+  \item \textbf{Students.} Only two student submissions were available.
+  \item \textbf{Possible bias.} The harness and analysis scripts were written with AI coding
+        assistants, including one of the models under test. To limit bias, all arms share the
+        same prompts and harness, and every table is generated directly from the result files
+        by script.
+\end{itemize}
+
+\section{Takeaways}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Model choice dominates.} The gap between the strong models and DeepSeek
+        ($\approx$20\,\bb) is larger than the effect of any instruction.
+  \item \textbf{Instructions amplify capability.} They improved the strongest coder, did little
+        for the second, and hurt the weakest.
+  \item \textbf{Capable models adapt instructions.} The best agents bent unsound instructions
+        toward sound play instead of following them literally.
+  \item \textbf{Validate behaviour, not just syntax.} Generated code needs behavioural tests;
+        defensive exception handling hides failures.
+  \item \textbf{Human expertise still won.} A well-engineered human bot outperformed every
+        single-shot LLM agent, which argues for using models as fast collaborators rather than
+        replacements.
+\end{enumerate}
+
+\appendix
+\section{Prompts}\label{app:prompts}
+Each prompt below is combined with the shared Context and Output blocks in the order Role, Task,
+Context, Constraints, Output. The free-play control is Task + Context + Output.
+
+\subsection*{Shared Context block}
+\lstinputlisting{../prompts/_context.md}
+\subsection*{Shared Output block}
+\lstinputlisting{../prompts/_output.md}
+\subsection*{00 Free play (control)}  \lstinputlisting{../prompts/00_free_play.md}
+\subsection*{01 Tight-aggressive}     \lstinputlisting{../prompts/01_tight_aggressive.md}
+\subsection*{02 Loose-aggressive}     \lstinputlisting{../prompts/02_loose_aggressive.md}
+\subsection*{03 GTO-balanced}         \lstinputlisting{../prompts/03_gto_balanced.md}
+\subsection*{04 Exploitative}         \lstinputlisting{../prompts/04_exploitative.md}
+\subsection*{05 Pot-odds / EV}        \lstinputlisting{../prompts/05_pot_odds_ev.md}
+\subsection*{06 Risk-averse}          \lstinputlisting{../prompts/06_risk_averse.md}
+\subsection*{07 Short-stack push/fold}\lstinputlisting{../prompts/07_short_stack_push_fold.md}
+\subsection*{08 Position-centric}     \lstinputlisting{../prompts/08_position_centric.md}
+\subsection*{09 Bluff pressure}       \lstinputlisting{../prompts/09_bluff_pressure.md}
+\subsection*{10 Kelly bankroll}       \lstinputlisting{../prompts/10_kelly_bankroll.md}
+
+\section{Full leaderboard}
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{rllrrcrrrr}
+\caption{All 39 agents, 500 matches. AI/100 = all-ins per 100 hands.}\\
+\toprule
+\# & Author & Agent & $n$ & \bb & 95\% CI & VPIP & PFR & AF & AI/100 \\
+\midrule\endfirsthead
+\toprule
+\# & Author & Agent & $n$ & \bb & 95\% CI & VPIP & PFR & AF & AI/100 \\
+\midrule\endhead
+\LeaderboardRows
+\bottomrule
+\end{longtable}}
+
+\end{document}
